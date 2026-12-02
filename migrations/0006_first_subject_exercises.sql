@@ -1,4 +1,3 @@
--- Lernwelt: erste Übungsthemen für Mathematik, Deutsch, Geschichte und Physik
 INSERT OR IGNORE INTO subjects (id,title,description,icon,sort_order,is_published) VALUES
 ('mathematik','Mathematik','Softfrutti – Terme vereinfachen, Rechengesetze, Klammern auflösen und Ausklammern.','calculator',1,1),
 ('deutsch','Deutsch','Lineare Erörterung: Argumente aufbauen und begründen.','book',2,1),
@@ -50,7 +49,6 @@ INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,ex
 ('phy_q4','phy_hebel_l1','phy_hebel_ch','free_text','An einem Hebel wirken 5 N im Abstand von 8 cm. Wie groß ist das Drehmoment? Schreibe auch die Einheit dazu.','M = 5 N · 8 cm = 40 Ncm.','{"acceptedAnswers":["40 Ncm","40 N cm","40"],"requiredKeywords":["40"],"minMatches":1}','normal',2,4,1);
 
  
--- Zusätzliche Aufgaben zu Klammern und kommunalen Aufgaben
 INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
 ('ma_q5','ma_prop_l1','ma_prop_ch','multiple_choice','Löse die Klammer auf: −(2x − 5).','Das Minus vor der Klammer ändert beide Vorzeichen: −2x + 5.','{"options":["−2x + 5","−2x − 5","2x − 5"],"correct":"−2x + 5"}','normal',1,5,1),
 ('ma_q6','ma_prop_l1','ma_prop_ch','multiple_choice','Klammere den größtmöglichen gemeinsamen Faktor aus: 12a − 8.','Der größte gemeinsame Faktor ist 4: 12a − 8 = 4(3a − 2).','{"options":["4(3a − 2)","2(6a − 8)","4(3a − 8)"],"correct":"4(3a − 2)"}','normal',1,6,1),
@@ -58,8 +56,6 @@ INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,ex
 ('gk_q5','gk_kommune_l1','gk_kommune_ch','multiple_choice','Was ist ein Beispiel für eine freiwillige Aufgabe einer Stadt?','Eine Stadt muss bestimmte Pflichtaufgaben erfüllen. Bei freiwilligen Aufgaben kann sie stärker selbst entscheiden, zum Beispiel ob sie ein Schwimmbad oder ein Kulturangebot unterstützt.','{"options":["Ein freiwilliges Kulturangebot unterstützen","Gesetze des Bundes beschließen","Die Landesregierung wählen"],"correct":"Ein freiwilliges Kulturangebot unterstützen"}','normal',1,5,1),
 ('gk_q6','gk_kommune_l1','gk_kommune_ch','free_text','Nenne zwei Einnahmequellen einer Stadt oder Gemeinde.','Mögliche Antworten sind Gewerbesteuer, Grundsteuer, Gebühren, Beiträge und Zuweisungen.','{"requiredKeywords":["steuer","gebühr","beitrag","zuweisung"],"minMatches":2}','normal',2,6,1);
 
-
--- Englisch: Green Line 3 (Bundesausgabe ab 2014), Unit 4 – Indirect Speech
 INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
 ('en_u4_q1','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Tom says: “I am tired.” Wie lautet die Aussage in Indirect Speech?','Bei einer Einleitung in der Vergangenheit wird das Present Simple hier zu Past Simple: “I am” wird zu “he was”.','{"options":["Tom said that he was tired.","Tom said that I am tired.","Tom says that he was tired."],"correct":"Tom said that he was tired."}','easy',1,1,1),
 ('en_u4_q2','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Lisa says: “I play tennis.” Welche indirekte Rede ist richtig?','Present Simple wird bei einer Vergangenheits-Einleitung normalerweise zu Past Simple: play → played.','{"options":["Lisa said that she played tennis.","Lisa said that she plays tennis.","Lisa said that she had play tennis."],"correct":"Lisa said that she played tennis."}','easy',1,2,1),
