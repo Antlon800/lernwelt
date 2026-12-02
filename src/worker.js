@@ -35,7 +35,7 @@ async function auth(req,env,url){const p=url.pathname;
  if(p==="/api/learning/answer"&&req.method==="POST"){
   const user=await userFor(req,env);if(!user)return json({error:"Bitte melde dich zuerst an."},401);
   let b;try{b=await req.json();}catch{return json({error:"Ungültige Anfrage."},400);}
-  const q=await env.DB.prepare("SELECT q.id,q.chapter_id,q.answer_config_json,q.explanation,q.points FROM questions q WHERE q.id=? AND q.is_published=1").bind(String(b.questionId||"")).first();
+  const q=await env.DB.prepare("SELECT q.id,q.chapter_id,q.question_type,q.answer_config_json,q.explanation,q.points FROM questions q WHERE q.id=? AND q.is_published=1").bind(String(b.questionId||"")).first();
   if(!q)return json({error:"Aufgabe nicht gefunden."},404);
   let cfg={};try{cfg=JSON.parse(q.answer_config_json||"{}");}catch{}
   const submitted=String(b.answer||"").trim(),correct=String(cfg.correct||"").trim();
