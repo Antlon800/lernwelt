@@ -56,7 +56,7 @@ const subjectInfo={
  mathematik:{title:"Mathematik",topic:"Terme vereinfachen und umformen",description:"Softfrutti – gleichartige Terme, Rechengesetze, Klammern und Ausklammern."},
  deutsch:{title:"Deutsch",topic:"Lineare Erörterung",description:"Einleitung, Argumente und Schluss."},
  geschichte:{title:"Geschichte",topic:"Die heutige Stadt",description:"Bürgermeister, Gemeinderat, Stadtverwaltung und kommunale Aufgaben."},
- englisch:{title:"Englisch",topic:"Green Line 4",description:"Vokabeln, Grammatik und Übungen zum aktuellen Kapitel."},
+ englisch:{title:"Englisch",topic:"Green Line 3 – Unit 4: Indirect Speech",description:"Klett Green Line 3 (Bundesausgabe ab 2014) – indirekte Rede üben."},
  physik:{title:"Physik",topic:"Hebelkräfte",description:"Softfrutti – Drehpunkt, Hebelarme und das Hebelgesetz."},
 };
 function frenchSubjectsHTML(){return '<div class="learning-wrap"><div class="eyebrow">DEINE FÄCHER</div><h1>Meine <span>Fächer.</span></h1><p class="lead">Wähle ein Fach und setze deine Übungen fort.</p><div class="subject-learning-list">'+
