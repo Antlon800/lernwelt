@@ -53,11 +53,11 @@ async function renderFrench(){
  }catch(e){root.innerHTML='<div class="lesson-card"><h2>Bitte anmelden</h2><p>'+esc(e.message)+'</p><button class="primary-button" id="frenchLogin">Zum Konto <span>→</span></button></div>';document.getElementById("frenchLogin")?.addEventListener("click",()=>navigate("konto"));}
 }
 const subjectInfo={
- mathematik:{title:"Mathematik",topic:"Proportionalität und Dreisatz",description:"Ursprungsgerade, Quotientengleichheit und Dreisatz."},
+ mathematik:{title:"Mathematik",topic:"Terme vereinfachen und umformen",description:"Gleichartige Terme, Rechengesetze, Klammern auflösen und Ausklammern."},
  deutsch:{title:"Deutsch",topic:"Lineare Erörterung",description:"Einleitung, Argumente und Schluss."},
- gemeinschaftskunde:{title:"Gemeinschaftskunde",topic:"Die Gemeinde",description:"Gemeinderat, Bürgermeister, Aufgaben und Einnahmen."},
+ gemeinschaftskunde:{title:"Gemeinschaftskunde",topic:"Die heutige Stadt",description:"Bürgermeister, Gemeinderat, Stadtverwaltung und Aufgaben der Stadt."},
  physik:{title:"Physik",topic:"Hebelkräfte",description:"Drehpunkt, Hebelarme und das Hebelgesetz."},
- geschichte:{title:"Geschichte",topic:"Augsburger Bekenntnis",description:"Hintergrund und Bedeutung des Bekenntnisses von 1530."}
+ geschichte:{title:"Geschichte",topic:"Die heutige Stadt",description:"Aufbau der Stadt und Zusammenarbeit von Bürgermeister und Gemeinderat."}
 };
 function frenchSubjectsHTML(){return '<div class="learning-wrap"><div class="eyebrow">DEINE FÄCHER</div><h1>Meine <span>Fächer.</span></h1><p class="lead">Wähle ein Fach und setze deine Übungen fort.</p><div class="subject-learning-list">'+
  Object.entries(subjectInfo).map(([id,s])=>'<section class="lesson-card subject-learning-card"><div class="lesson-top"><span class="lesson-tag">'+esc(s.title.toUpperCase())+'</span><h2>'+esc(s.topic)+'</h2><p>'+esc(s.description)+'</p><button class="primary-button" data-open-subject="'+id+'">Übungen öffnen <span>→</span></button></div></section>').join("")+
