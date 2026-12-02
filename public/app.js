@@ -53,14 +53,15 @@ async function renderFrench(){
  }catch(e){root.innerHTML='<div class="lesson-card"><h2>Bitte anmelden</h2><p>'+esc(e.message)+'</p><button class="primary-button" id="frenchLogin">Zum Konto <span>→</span></button></div>';document.getElementById("frenchLogin")?.addEventListener("click",()=>navigate("konto"));}
 }
 const subjectInfo={
- mathematik:{title:"Mathematik",topic:"Terme vereinfachen und umformen",description:"Gleichartige Terme, Rechengesetze, Klammern auflösen und Ausklammern."},
+ mathematik:{title:"Mathematik",topic:"Terme vereinfachen und umformen",description:"Softfrutti – gleichartige Terme, Rechengesetze, Klammern und Ausklammern."},
  deutsch:{title:"Deutsch",topic:"Lineare Erörterung",description:"Einleitung, Argumente und Schluss."},
- gemeinschaftskunde:{title:"Gemeinschaftskunde / Geschichte",topic:"Die heutige Stadt",description:"Bürgermeister, Gemeinderat, Stadtverwaltung und Aufgaben der Stadt."},
- physik:{title:"Physik",topic:"Hebelkräfte",description:"Drehpunkt, Hebelarme und das Hebelgesetz."},
+ geschichte:{title:"Geschichte",topic:"Die heutige Stadt",description:"Bürgermeister, Gemeinderat, Stadtverwaltung und kommunale Aufgaben."},
+ englisch:{title:"Englisch",topic:"Green Line 4",description:"Vokabeln, Grammatik und Übungen zum aktuellen Kapitel."},
+ physik:{title:"Physik",topic:"Hebelkräfte",description:"Softfrutti – Drehpunkt, Hebelarme und das Hebelgesetz."},
 };
 function frenchSubjectsHTML(){return '<div class="learning-wrap"><div class="eyebrow">DEINE FÄCHER</div><h1>Meine <span>Fächer.</span></h1><p class="lead">Wähle ein Fach und setze deine Übungen fort.</p><div class="subject-learning-list">'+
  Object.entries(subjectInfo).map(([id,s])=>'<section class="lesson-card subject-learning-card"><div class="lesson-top"><span class="lesson-tag">'+esc(s.title.toUpperCase())+'</span><h2>'+esc(s.topic)+'</h2><p>'+esc(s.description)+'</p><button class="primary-button" data-open-subject="'+id+'">Übungen öffnen <span>→</span></button></div></section>').join("")+
- '<section class="lesson-card subject-learning-card"><div class="lesson-top"><span class="lesson-tag">FRANZÖSISCH</span><h2>Unité 3 – En famille à Grenoble</h2><p>Vokabeln, savoir, devoir und passé composé.</p><button class="primary-button" id="openFrench">Übungen öffnen <span>→</span></button></div></section></div></div>';}
+ '<section class="lesson-card subject-learning-card"><div class="lesson-top"><span class="lesson-tag">FRANZÖSISCH</span><h2>Découvertes – Unité 3: En famille à Grenoble</h2><p>Vokabeln, savoir, devoir und passé composé.</p><button class="primary-button" id="openFrench">Übungen öffnen <span>→</span></button></div></section></div></div>';}
 async function renderSubject(subjectId){
  const info=subjectInfo[subjectId];if(!info)return;
  pageContent.innerHTML='<div class="learning-wrap"><div class="eyebrow">'+esc(info.title.toUpperCase())+'</div><h1>'+esc(info.topic)+'.</h1><p class="lead">'+esc(info.description)+'</p><div id="subjectLearning"><p class="account-hint">Übungen werden geladen …</p></div></div>';
