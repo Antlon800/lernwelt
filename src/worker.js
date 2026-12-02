@@ -14,6 +14,16 @@ async function newSession(user,env){const t=randomToken(),expiry=new Date(Date.n
 async function allowAttempt(req,identifier,env,kind){const ip=req.headers.get("CF-Connecting-IP")||"unknown",key=await digest(kind+":"+ip+":"+identifier.toLowerCase()),now=new Date();const r=await env.DB.prepare("SELECT attempts,window_started_at,blocked_until FROM auth_rate_limits WHERE key_hash=?").bind(key).first();if(r?.blocked_until&&new Date(r.blocked_until)>now)return false;const reset=!r||now-new Date(r.window_started_at)>900000,n=reset?1:Number(r.attempts)+1,blocked=n>=8?new Date(now.getTime()+900000).toISOString():null;await env.DB.prepare("INSERT INTO auth_rate_limits(key_hash,attempts,window_started_at,blocked_until) VALUES(?,?,?,?) ON CONFLICT(key_hash) DO UPDATE SET attempts=excluded.attempts,window_started_at=excluded.window_started_at,blocked_until=excluded.blocked_until").bind(key,n,reset?now.toISOString():r.window_started_at,blocked).run();return !blocked;}
 async function auth(req,env,url){const p=url.pathname;
  if(p==="/api/me"&&req.method==="GET"){const u=await userFor(req,env);return json({user:u?publicUser(u):null});}
+ if(p==="/api/learning/subject"&&req.method==="GET"){
+  const user=await userFor(req,env);if(!user)return json({error:"Bitte melde dich zuerst an."},401);
+  const subjectId=String(url.searchParams.get("subjectId")||"");
+  const subject=await env.DB.prepare("SELECT id,title,description FROM subjects WHERE id=? AND is_published=1").bind(subjectId).first();
+  if(!subject)return json({error:"Fach nicht gefunden."},404);
+  const lessons=await env.DB.prepare("SELECT l.id,l.title,l.content_json,c.id AS chapter_id,c.title AS chapter_title FROM lessons l JOIN chapters c ON c.id=l.chapter_id JOIN topics t ON t.id=c.topic_id WHERE t.subject_id=? AND l.is_published=1 ORDER BY t.sort_order,c.sort_order,l.sort_order").bind(subjectId).all();
+  const questions=await env.DB.prepare("SELECT q.id,q.lesson_id,q.prompt,q.question_type,q.answer_config_json,q.difficulty,q.points FROM questions q JOIN lessons l ON l.id=q.lesson_id JOIN chapters c ON c.id=l.chapter_id JOIN topics t ON t.id=c.topic_id WHERE t.subject_id=? AND q.is_published=1 ORDER BY t.sort_order,c.sort_order,l.sort_order,q.sort_order").bind(subjectId).all();
+  const shaped=(questions.results||[]).map(q=>{let cfg={};try{cfg=JSON.parse(q.answer_config_json||"{}");}catch{}return {id:q.id,lessonId:q.lesson_id,prompt:q.prompt,type:q.question_type,difficulty:q.difficulty,points:q.points,options:cfg.options||[]};});
+  return json({subject,lessons:(lessons.results||[]).map(l=>{let content={};try{content=JSON.parse(l.content_json||"{}");}catch{}return {id:l.id,title:l.title,intro:content.intro||"",chapterId:l.chapter_id,chapterTitle:l.chapter_title,questions:shaped.filter(q=>q.lessonId===l.id)};})});
+ }
  if(p==="/api/learning/french"&&req.method==="GET"){
   const user=await userFor(req,env);if(!user)return json({error:"Bitte melde dich zuerst an."},401);
   const lessons=await env.DB.prepare("SELECT l.id,l.title,l.content_json,c.id AS chapter_id,c.title AS chapter_title FROM lessons l JOIN chapters c ON c.id=l.chapter_id JOIN topics t ON t.id=c.topic_id WHERE t.subject_id='francais' AND l.is_published=1 ORDER BY c.sort_order,l.sort_order").all();
@@ -29,8 +39,14 @@ async function auth(req,env,url){const p=url.pathname;
   if(!q)return json({error:"Aufgabe nicht gefunden."},404);
   let cfg={};try{cfg=JSON.parse(q.answer_config_json||"{}");}catch{}
   const submitted=String(b.answer||"").trim(),correct=String(cfg.correct||"").trim();
-  const norm=s=>String(s).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr").replace(/[’']/g,"'").trim();
-  const isCorrect=Boolean(submitted&&correct&&norm(submitted)===norm(correct));
+  const norm=s=>String(s).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("de").replace(/[’']/g,"'").replace(/[^\\p{L}\\p{N}]+/gu," ").trim();
+  let isCorrect=false;
+  if(q.question_type==="free_text"){
+   const exact=(cfg.acceptedAnswers||[]).some(a=>norm(a)===norm(submitted));
+   const keys=Array.isArray(cfg.requiredKeywords)?cfg.requiredKeywords:[];
+   const matched=keys.filter(k=>norm(submitted).includes(norm(k))).length;
+   isCorrect=Boolean(submitted&&(exact||(keys.length>0&&matched>=Number(cfg.minMatches||keys.length))));
+  }else isCorrect=Boolean(submitted&&correct&&norm(submitted)===norm(correct));
   await env.DB.prepare("INSERT INTO attempts(id,user_id,question_id,mode,user_answer,is_correct,points_earned,points_possible) VALUES(?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),user.id,q.id,"practice",submitted,isCorrect?1:0,isCorrect?Number(q.points):0,Number(q.points)).run();
   await env.DB.prepare("INSERT INTO learning_progress(user_id,chapter_id,completed_count,correct_count,last_position,last_activity_at) VALUES(?,?,1,?,?,CURRENT_TIMESTAMP) ON CONFLICT(user_id,chapter_id) DO UPDATE SET completed_count=completed_count+1,correct_count=correct_count+excluded.correct_count,last_position=excluded.last_position,last_activity_at=CURRENT_TIMESTAMP").bind(user.id,q.chapter_id,isCorrect?1:0,q.id).run();
   return json({isCorrect,correctAnswer:correct,explanation:q.explanation||""});
