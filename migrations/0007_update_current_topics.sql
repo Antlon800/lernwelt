@@ -53,3 +53,31 @@ UPDATE questions SET prompt='Nenne zwei Aufgaben, um die sich eine heutige Stadt
  explanation='Beispiele sind Straßen, Schulen, Kitas, Abfallentsorgung, öffentliche Einrichtungen und Stadtplanung.',
  answer_config_json='{"requiredKeywords":["straße","schule","kita","abfall","öffentliche einrichtung","stadtplanung"],"minMatches":2}'
  WHERE id='ge_q4';
+
+
+-- Gemeinschaftskunde behandelt dasselbe aktuelle Thema: die heutige Stadt
+UPDATE topics SET title='Die heutige Stadt',
+ description='Bürgermeister, Gemeinderat, Stadtverwaltung und Aufgaben der Stadt.'
+ WHERE id='gk_kommune';
+UPDATE chapters SET title='Bürgermeister und Gemeinderat',
+ description='Aufbau der heutigen Stadt und Zusammenarbeit ihrer Organe.'
+ WHERE id='gk_kommune_ch';
+UPDATE lessons SET title='So funktioniert eine heutige Stadt',
+ content_json='{"intro":"Die Bürgerinnen und Bürger wählen den Gemeinderat. Er entscheidet über wichtige Angelegenheiten der Stadt, zum Beispiel den Haushalt und größere Vorhaben. Der Bürgermeister leitet die Stadtverwaltung, vertritt die Stadt und führt Beschlüsse aus. Die Stadt kümmert sich unter anderem um Straßen, Schulen, Kitas, Abfall und öffentliche Einrichtungen."}'
+ WHERE id='gk_kommune_l1';
+UPDATE questions SET prompt='Wer entscheidet in einer Stadt über wichtige kommunale Angelegenheiten?',
+ explanation='Der Gemeinderat beziehungsweise Stadtrat ist das gewählte Vertretungsorgan und trifft wichtige Entscheidungen.',
+ answer_config_json='{"options":["Der Gemeinderat / Stadtrat","Die Polizei","Die Schulleitung"],"correct":"Der Gemeinderat / Stadtrat"}'
+ WHERE id='gk_q1';
+UPDATE questions SET prompt='Welche Aufgabe hat der Bürgermeister typischerweise?',
+ explanation='Der Bürgermeister leitet die Verwaltung und vertritt die Stadt nach außen.',
+ answer_config_json='{"options":["Er leitet die Stadtverwaltung und vertritt die Stadt.","Er entscheidet allein über alle Gesetze.","Er leitet alle Schulen des Landes."],"correct":"Er leitet die Stadtverwaltung und vertritt die Stadt."}'
+ WHERE id='gk_q2';
+UPDATE questions SET prompt='Wie kommt der Gemeinderat normalerweise zu seinem Amt?',
+ explanation='Der Gemeinderat wird von den Bürgerinnen und Bürgern gewählt.',
+ answer_config_json='{"options":["Er wird von den Bürgerinnen und Bürgern gewählt.","Er wird von der Polizei ernannt.","Er wird von den Schulen ausgelost."],"correct":"Er wird von den Bürgerinnen und Bürgern gewählt."}'
+ WHERE id='gk_q3';
+UPDATE questions SET prompt='Nenne zwei Aufgaben, um die sich eine heutige Stadt oder Gemeinde kümmert.',
+ explanation='Beispiele sind Straßen, Schulen, Kitas, Abfallentsorgung, öffentliche Einrichtungen und Stadtplanung.',
+ answer_config_json='{"requiredKeywords":["straße","schule","kita","abfall","öffentliche einrichtung","stadtplanung"],"minMatches":2}'
+ WHERE id='gk_q4';
