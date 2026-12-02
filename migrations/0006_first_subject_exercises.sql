@@ -1,30 +1,34 @@
--- Lernwelt: erste Übungsthemen für Mathematik, Deutsch, Gemeinschaftskunde/Geschichte und Physik
+-- Lernwelt: erste Übungsthemen für Mathematik, Deutsch, Geschichte und Physik
 INSERT OR IGNORE INTO subjects (id,title,description,icon,sort_order,is_published) VALUES
-('mathematik','Mathematik','Terme vereinfachen, Rechengesetze, Klammern auflösen und Ausklammern.','calculator',1,1),
+('mathematik','Mathematik','Softfrutti – Terme vereinfachen, Rechengesetze, Klammern auflösen und Ausklammern.','calculator',1,1),
 ('deutsch','Deutsch','Lineare Erörterung: Argumente aufbauen und begründen.','book',2,1),
-('gemeinschaftskunde','Gemeinschaftskunde / Geschichte','Die heutige Stadt: Bürgermeister, Gemeinderat, Stadtverwaltung und kommunale Aufgaben.','landmark',3,1),
-('physik','Physik','Hebelkräfte und das Hebelgesetz.','atom',5,1)
+('geschichte','Geschichte','Die heutige Stadt: Bürgermeister, Gemeinderat, Stadtverwaltung und kommunale Aufgaben.','landmark',3,1),
+('physik','Physik','Softfrutti – Hebelkräfte und das Hebelgesetz.','atom',5,1),
+('englisch','Englisch','Klett Green Line 4 – Vokabeln, Grammatik und aktuelle Units.','languages',6,1)
 ;
 
 INSERT OR IGNORE INTO topics (id,subject_id,title,description,sort_order,is_published) VALUES
 ('ma_proportionalitaet','mathematik','Terme vereinfachen und umformen','Gleichartige Terme zusammenfassen, Rechengesetze anwenden, Klammern auflösen und ausklammern.',1,1),
 ('de_erorterung','deutsch','Lineare Erörterung','Einleitung, Argumente und Schluss.',1,1),
-('gk_kommune','gemeinschaftskunde','Die heutige Stadt','Bürgermeister, Gemeinderat, Stadtverwaltung, kommunale Aufgaben und Einnahmen.',1,1),
-('phy_hebel','physik','Hebelkräfte','Drehpunkt, Hebelarme und Kräftegleichgewicht.',1,1)
+('gk_kommune','geschichte','Die heutige Stadt','Bürgermeister, Gemeinderat, Stadtverwaltung, kommunale Aufgaben und Einnahmen.',1,1),
+('phy_hebel','physik','Hebelkräfte','Drehpunkt, Hebelarme und Kräftegleichgewicht – nach eurem Softfrutti-Material.',1,1),
+('en_greenline4','englisch','Green Line 4 – aktuelle Unit','Vokabeln, Grammatik, Lese- und Schreibübungen passend zum Lehrwerk.',1,1)
 ;
 
 INSERT OR IGNORE INTO chapters (id,topic_id,title,description,sort_order,is_published) VALUES
 ('ma_prop_ch','ma_proportionalitaet','Terme und Rechengesetze','Terme zusammenfassen, Klammern auflösen und gemeinsame Faktoren ausklammern.',1,1),
 ('de_ero_ch','de_erorterung','Eine lineare Erörterung schreiben','Eine Meinung mit geordneten Argumenten begründen.',1,1),
 ('gk_kommune_ch','gk_kommune','Bürgermeister und Gemeinderat','Aufbau der heutigen Stadt, Zuständigkeiten und kommunale Aufgaben.',1,1),
-('phy_hebel_ch','phy_hebel','Das Hebelgesetz','Kräfte und Abstände am Hebel berechnen.',1,1)
+('phy_hebel_ch','phy_hebel','Das Hebelgesetz','Kräfte und Abstände am Hebel berechnen.',1,1),
+('en_greenline4_ch','en_greenline4','Vokabeln und Grammatik','Übungen zum aktuellen Kapitel aus Green Line 4.',1,1)
 ;
 
 INSERT OR IGNORE INTO lessons (id,chapter_id,title,content_json,sort_order,is_published) VALUES
 ('ma_prop_l1','ma_prop_ch','Terme vereinfachen und ausklammern','{"intro":"Gleichartige Terme darfst du zusammenfassen: 3x + 2x = 5x. Beim Distributivgesetz gilt a(b + c) = ab + ac. Rückwärts kannst du ausklammern: 6x + 9 = 3(2x + 3). Achte auf Vorzeichen und fasse nur gleichartige Terme zusammen."}',1,1),
 ('de_ero_l1','de_ero_ch','Argumente überzeugend aufbauen','{"intro":"Eine lineare Erörterung beginnt mit einer Einleitung und der Fragestellung. Danach folgen Argumente in sinnvoller Reihenfolge. Ein starkes Argument besteht aus Behauptung, Begründung und Beispiel. Am Schluss steht ein begründetes Fazit."}',1,1),
 ('gk_kommune_l1','gk_kommune_ch','So funktioniert eine heutige Stadt','{"intro":"Die Bürgerinnen und Bürger wählen den Gemeinderat. Er entscheidet über wichtige Angelegenheiten der Stadt, etwa den Haushalt und größere Vorhaben. Der Bürgermeister leitet die Stadtverwaltung, vertritt die Stadt und führt Beschlüsse aus. Die Stadt kümmert sich unter anderem um Straßen, Schulen, Kitas, Abfall und öffentliche Einrichtungen. Zu den Einnahmen gehören Steuern, Gebühren, Beiträge und Zuweisungen."}',1,1),
-('phy_hebel_l1','phy_hebel_ch','Das Hebelgesetz anwenden','{"intro":"Ein Hebel ist im Gleichgewicht, wenn die Drehmomente gleich groß sind: Kraft mal Kraftarm auf der einen Seite = Kraft mal Kraftarm auf der anderen Seite. Kurz: F1 · l1 = F2 · l2. Achte auf gleiche Einheiten für die Hebelarme."}',1,1)
+('phy_hebel_l1','phy_hebel_ch','Das Hebelgesetz anwenden','{"intro":"Ein Hebel ist im Gleichgewicht, wenn die Drehmomente gleich groß sind: Kraft mal Kraftarm auf der einen Seite = Kraft mal Kraftarm auf der anderen Seite. Kurz: F1 · l1 = F2 · l2. Achte auf gleiche Einheiten für die Hebelarme."}',1,1),
+('en_greenline4_l1','en_greenline4_ch','Green Line 4 – Lernbereich','{"intro":"Hier kommen die Vokabeln, Grammatikregeln und Übungen zu eurer aktuellen Unit aus Green Line 4 hinein."}',1,1)
 ;
 
 INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
