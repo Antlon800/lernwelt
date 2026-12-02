@@ -1,0 +1,50 @@
+-- Lernwelt: erste Übungsthemen für Mathematik, Deutsch, Gemeinschaftskunde, Physik und Geschichte
+INSERT OR IGNORE INTO subjects (id,title,description,icon,sort_order,is_published) VALUES
+('mathematik','Mathematik','Proportionalität und Dreisatz.','calculator',1,1),
+('deutsch','Deutsch','Lineare Erörterung: Argumente aufbauen und begründen.','book',2,1),
+('gemeinschaftskunde','Gemeinschaftskunde','Gemeinde, Gemeinderat und kommunale Aufgaben.','landmark',3,1),
+('physik','Physik','Hebelkräfte und das Hebelgesetz.','atom',5,1),
+('geschichte','Geschichte','Das Augsburger Bekenntnis.','history',6,1);
+
+INSERT OR IGNORE INTO topics (id,subject_id,title,description,sort_order,is_published) VALUES
+('ma_proportionalitaet','mathematik','Proportionalität und Dreisatz','Ursprungsgerade, Quotientengleichheit und Dreisatz.',1,1),
+('de_erorterung','deutsch','Lineare Erörterung','Einleitung, Argumente und Schluss.',1,1),
+('gk_kommune','gemeinschaftskunde','Die Gemeinde','Gemeinderat, Bürgermeister, Aufgaben und Einnahmen.',1,1),
+('phy_hebel','physik','Hebelkräfte','Drehpunkt, Hebelarme und Kräftegleichgewicht.',1,1),
+('ge_aug_topic','geschichte','Augsburger Bekenntnis','Entstehung und Bedeutung des Bekenntnisses von 1530.',1,1);
+
+INSERT OR IGNORE INTO chapters (id,topic_id,title,description,sort_order,is_published) VALUES
+('ma_prop_ch','ma_proportionalitaet','Proportionale Zuordnungen','Erkennen, berechnen und erklären.',1,1),
+('de_ero_ch','de_erorterung','Eine lineare Erörterung schreiben','Eine Meinung mit geordneten Argumenten begründen.',1,1),
+('gk_kommune_ch','gk_kommune','Arbeit und Aufgaben der Kommune','Wie Entscheidungen getroffen und Aufgaben finanziert werden.',1,1),
+('phy_hebel_ch','phy_hebel','Das Hebelgesetz','Kräfte und Abstände am Hebel berechnen.',1,1),
+('ge_aug_ch','ge_aug_topic','Das Augsburger Bekenntnis','Historischer Hintergrund und Kernaussagen.',1,1);
+
+INSERT OR IGNORE INTO lessons (id,chapter_id,title,content_json,sort_order,is_published) VALUES
+('ma_prop_l1','ma_prop_ch','Proportionalität erkennen','{"intro":"Bei einer proportionalen Zuordnung gehört zu jedem x-Wert der gleiche Quotient y : x. Der Graph ist eine Gerade durch den Ursprung. Wird eine Größe verdoppelt, verdoppelt sich die andere ebenfalls."}',1,1),
+('de_ero_l1','de_ero_ch','Argumente überzeugend aufbauen','{"intro":"Eine lineare Erörterung beginnt mit einer Einleitung und der Fragestellung. Danach folgen Argumente in sinnvoller Reihenfolge. Ein starkes Argument besteht aus Behauptung, Begründung und Beispiel. Am Schluss steht ein begründetes Fazit."}',1,1),
+('gk_kommune_l1','gk_kommune_ch','Wie arbeitet eine Gemeinde?','{"intro":"Der Gemeinderat entscheidet über wichtige Angelegenheiten der Gemeinde. Der Bürgermeister leitet die Verwaltung und vertritt die Gemeinde. Kommunen erfüllen Pflichtaufgaben und freiwillige Aufgaben. Einnahmen kommen zum Beispiel aus Steuern, Gebühren, Beiträgen und Zuweisungen."}',1,1),
+('phy_hebel_l1','phy_hebel_ch','Das Hebelgesetz anwenden','{"intro":"Ein Hebel ist im Gleichgewicht, wenn die Drehmomente gleich groß sind: Kraft mal Kraftarm auf der einen Seite = Kraft mal Kraftarm auf der anderen Seite. Kurz: F1 · l1 = F2 · l2. Achte auf gleiche Einheiten für die Hebelarme."}',1,1),
+('ge_aug_l1','ge_aug_ch','Das Augsburger Bekenntnis von 1530','{"intro":"Das Augsburger Bekenntnis (Confessio Augustana) wurde 1530 auf dem Reichstag zu Augsburg Kaiser Karl V. vorgelegt. Es fasste zentrale Glaubensüberzeugungen der lutherischen Reformation zusammen und sollte erklären, worin die evangelischen Stände ihren Glauben sahen."}',1,1);
+
+INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
+('ma_q1','ma_prop_l1','ma_prop_ch','multiple_choice','Welche Aussage passt zu einer proportionalen Zuordnung?','Bei einer proportionalen Zuordnung bleibt der Quotient y : x gleich.','{"options":["Der Quotient y : x bleibt gleich.","Die Differenz y − x bleibt immer gleich.","Der Graph ist eine Gerade, die nicht durch den Ursprung geht."],"correct":"Der Quotient y : x bleibt gleich."}','easy',1,1,1),
+('ma_q2','ma_prop_l1','ma_prop_ch','multiple_choice','4 Hefte kosten 6 €. Wie viel kosten 10 Hefte?','Ein Heft kostet 6 € : 4 = 1,50 €. Zehn Hefte kosten 15 €.','{"options":["12 €","15 €","16 €"],"correct":"15 €"}','normal',1,2,1),
+('ma_q3','ma_prop_l1','ma_prop_ch','multiple_choice','Welche Punkte liegen auf einer Ursprungsgeraden mit y = 3x?','Für x = 2 ist y = 6.','{"options":["(2|6)","(2|5)","(3|6)"],"correct":"(2|6)"}','normal',1,3,1),
+('ma_q4','ma_prop_l1','ma_prop_ch','free_text','Erkläre kurz, woran du eine proportionale Zuordnung erkennst.','Wichtig ist: Der Quotient entsprechender Werte ist konstant. Auch die Verdopplung beider Größen ist ein Hinweis.','{"requiredKeywords":["quotient","gleich","konstant"],"minMatches":2}','normal',2,4,1),
+('de_q1','de_ero_l1','de_ero_ch','multiple_choice','Aus welchen drei Teilen besteht ein überzeugendes Argument?','Ein Argument besteht aus Behauptung, Begründung und Beispiel/Beleg.','{"options":["Behauptung, Begründung, Beispiel","Einleitung, Überschrift, Schluss","These, Gegenargument, Quellenangabe"],"correct":"Behauptung, Begründung, Beispiel"}','easy',1,1,1),
+('de_q2','de_ero_l1','de_ero_ch','multiple_choice','Was gehört in die Einleitung einer linearen Erörterung?','Die Einleitung führt zum Thema hin und nennt die Fragestellung.','{"options":["Eine Hinführung zum Thema und die Fragestellung","Alle Argumente ausführlich","Nur die eigene Schlussmeinung"],"correct":"Eine Hinführung zum Thema und die Fragestellung"}','easy',1,2,1),
+('de_q3','de_ero_l1','de_ero_ch','multiple_choice','Wie ordnet man die Argumente bei einer linearen Erörterung normalerweise?','Die Argumente werden meist vom schwächeren zum stärksten Argument gesteigert.','{"options":["Vom stärksten zum schwächsten","Vom schwächeren zum stärksten","Ohne erkennbare Reihenfolge"],"correct":"Vom schwächeren zum stärksten"}','normal',1,3,1),
+('de_q4','de_ero_l1','de_ero_ch','free_text','Nenne die drei Bestandteile eines Arguments.','Erwartet werden Behauptung, Begründung und Beispiel oder Beleg.','{"requiredKeywords":["behauptung","begründung","beispiel"],"minMatches":3}','easy',2,4,1),
+('gk_q1','gk_kommune_l1','gk_kommune_ch','multiple_choice','Wer entscheidet über wichtige Angelegenheiten einer Gemeinde?','Der Gemeinderat ist das gewählte Vertretungsorgan der Gemeinde.','{"options":["Der Gemeinderat","Der Bundespräsident","Die Polizei"],"correct":"Der Gemeinderat"}','easy',1,1,1),
+('gk_q2','gk_kommune_l1','gk_kommune_ch','multiple_choice','Welche Tätigkeit ist eine typische Pflichtaufgabe einer Kommune?','Zu den Pflichtaufgaben gehören beispielsweise Aufgaben der örtlichen Daseinsvorsorge und Verwaltung.','{"options":["Schulen und Straßen im Rahmen der gesetzlichen Aufgaben organisieren","Ein Profi-Fußballteam finanzieren","Ein Einkaufszentrum betreiben"],"correct":"Schulen und Straßen im Rahmen der gesetzlichen Aufgaben organisieren"}','normal',1,2,1),
+('gk_q3','gk_kommune_l1','gk_kommune_ch','multiple_choice','Woraus erhält eine Gemeinde Geld?','Wichtige Einnahmequellen sind Steuern, Gebühren, Beiträge und Zuweisungen.','{"options":["Nur aus Spenden","Aus Steuern, Gebühren, Beiträgen und Zuweisungen","Ausschließlich aus Eintrittsgeldern"],"correct":"Aus Steuern, Gebühren, Beiträgen und Zuweisungen"}','easy',1,3,1),
+('gk_q4','gk_kommune_l1','gk_kommune_ch','free_text','Nenne zwei Einnahmequellen einer Gemeinde.','Zum Beispiel Gewerbesteuer, Grundsteuer, Gebühren, Beiträge oder Zuweisungen.','{"requiredKeywords":["steuer","gebühr","beitrag","zuweisung"],"minMatches":2}','normal',2,4,1),
+('phy_q1','phy_hebel_l1','phy_hebel_ch','multiple_choice','Wie lautet die Formel für das Hebelgesetz im Gleichgewicht?','Die Drehmomente auf beiden Seiten sind gleich: F1 · l1 = F2 · l2.','{"options":["F1 · l1 = F2 · l2","F1 + l1 = F2 + l2","F1 : l1 = F2 : l2"],"correct":"F1 · l1 = F2 · l2"}','easy',1,1,1),
+('phy_q2','phy_hebel_l1','phy_hebel_ch','multiple_choice','Eine Kraft von 4 N wirkt im Abstand von 3 cm. Wie groß ist das Drehmoment?','M = F · l = 4 N · 3 cm = 12 Ncm.','{"options":["7 Ncm","12 Ncm","1,3 Ncm"],"correct":"12 Ncm"}','normal',1,2,1),
+('phy_q3','phy_hebel_l1','phy_hebel_ch','multiple_choice','Links wirken 2 N im Abstand von 6 cm. Rechts wirken 3 N. Welcher Abstand ist für Gleichgewicht nötig?','2 · 6 = 3 · l, also l = 4 cm.','{"options":["3 cm","4 cm","6 cm"],"correct":"4 cm"}','normal',1,3,1),
+('phy_q4','phy_hebel_l1','phy_hebel_ch','free_text','An einem Hebel wirken 5 N im Abstand von 8 cm. Wie groß ist das Drehmoment? Schreibe auch die Einheit dazu.','M = 5 N · 8 cm = 40 Ncm.','{"acceptedAnswers":["40 Ncm","40 N cm","40"],"requiredKeywords":["40"],"minMatches":1}','normal',2,4,1),
+('ge_q1','ge_aug_l1','ge_aug_ch','multiple_choice','In welchem Jahr wurde das Augsburger Bekenntnis vorgelegt?','Das Augsburger Bekenntnis wurde 1530 auf dem Reichstag zu Augsburg vorgelegt.','{"options":["1517","1530","1555"],"correct":"1530"}','easy',1,1,1),
+('ge_q2','ge_aug_l1','ge_aug_ch','multiple_choice','Wem wurde das Augsburger Bekenntnis 1530 vorgelegt?','Es wurde Kaiser Karl V. auf dem Reichstag zu Augsburg übergeben.','{"options":["Kaiser Karl V.","Martin Luther persönlich","Papst Leo X."],"correct":"Kaiser Karl V."}','normal',1,2,1),
+('ge_q3','ge_aug_l1','ge_aug_ch','multiple_choice','Was war ein wichtiges Ziel des Augsburger Bekenntnisses?','Es sollte die Glaubensüberzeugungen der evangelischen Stände erklären und Missverständnisse ausräumen.','{"options":["Die evangelischen Glaubensüberzeugungen erklären","Eine neue Königswahl organisieren","Den Bauernkrieg beginnen"],"correct":"Die evangelischen Glaubensüberzeugungen erklären"}','normal',1,3,1),
+('ge_q4','ge_aug_l1','ge_aug_ch','free_text','Nenne das Jahr und den Kaiser, dem das Augsburger Bekenntnis vorgelegt wurde.','Richtig sind 1530 und Kaiser Karl V.','{"requiredKeywords":["1530","karl"],"minMatches":2}','normal',2,4,1);
