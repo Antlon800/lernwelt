@@ -1,11 +1,4 @@
--- LERNWELT – KOMPLETTE ERSTE DATENBANKEINRICHTUNG
--- Für eine noch leere Cloudflare-D1-Datenbank.
--- Dieses Skript genau einmal vollständig ausführen.
--- Fächer: Mathematik, Deutsch, Französisch, Englisch, Geschichte und Physik.
--- Lehrwerke: Softfrutti (Mathematik/Physik), Klett Découvertes (Französisch), Klett Green Line 3 (Englisch).
 
--- ==================== migrations/0001_initial_schema.sql ====================
--- Lernwelt: initiales Datenbankschema (Cloudflare D1 / SQLite)
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS users (
@@ -155,8 +148,6 @@ CREATE TABLE IF NOT EXISTS user_settings (
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- ==================== migrations/0002_auth_rate_limits.sql ====================
--- Schutz vor automatisierten Anmelde- und Registrierungsversuchen
 CREATE TABLE IF NOT EXISTS auth_rate_limits (
   key_hash TEXT PRIMARY KEY,
   attempts INTEGER NOT NULL DEFAULT 0,
@@ -165,9 +156,6 @@ CREATE TABLE IF NOT EXISTS auth_rate_limits (
 );
 CREATE INDEX IF NOT EXISTS idx_auth_rate_limits_blocked ON auth_rate_limits(blocked_until);
 
--- ==================== migrations/0003_username_auth.sql ====================
--- Lernwelt: Anmeldung künftig mit Benutzername statt E-Mail-Adresse.
--- Bestehende Konten behalten einen nutzbaren Benutzernamen auf Basis ihres bisherigen Anzeigenamens.
 ALTER TABLE users ADD COLUMN username TEXT;
 
 UPDATE users
@@ -183,14 +171,9 @@ END;
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username COLLATE NOCASE);
 
--- ==================== migrations/0004_owner_role.sql ====================
--- Owner-Berechtigung ergänzen. Die bestehende role-Spalte bleibt für student/admin erhalten.
--- Der partielle Unique-Index garantiert, dass es höchstens einen Owner gibt.
 ALTER TABLE users ADD COLUMN is_owner INTEGER NOT NULL DEFAULT 0 CHECK (is_owner IN (0, 1));
 CREATE UNIQUE INDEX IF NOT EXISTS idx_users_single_owner ON users(is_owner) WHERE is_owner = 1;
 
--- ==================== migrations/0005_french_unit3.sql ====================
--- Lernwelt: erste Französisch-Inhalte (Unité 3 – En famille à Grenoble)
 INSERT OR IGNORE INTO subjects (id,title,description,icon,sort_order,is_published)
 VALUES ('francais','Französisch','Klett Découvertes (2. Fremdsprache) – Vokabeln, Grammatik und Schreiben. Aktueller Lernstoff: Unité 3 – En famille à Grenoble.','languages',4,1);
 
@@ -241,8 +224,6 @@ INSERT OR IGNORE INTO vocabulary_items (id,set_id,front,back,example,sort_order)
 ('frv_09','fr_u3_vocab_set','un week-end','ein Wochenende','Bon week-end !',9),
 ('frv_10','fr_u3_vocab_set','devoir','müssen / sollen','Je dois travailler.',10);
 
--- ==================== migrations/0006_first_subject_exercises.sql ====================
--- Lernwelt: erste Übungsthemen für Mathematik, Deutsch, Geschichte und Physik
 INSERT OR IGNORE INTO subjects (id,title,description,icon,sort_order,is_published) VALUES
 ('mathematik','Mathematik','Softfrutti – Terme vereinfachen, Rechengesetze, Klammern auflösen und Ausklammern.','calculator',1,1),
 ('deutsch','Deutsch','Lineare Erörterung: Argumente aufbauen und begründen.','book',2,1),
@@ -294,7 +275,6 @@ INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,ex
 ('phy_q4','phy_hebel_l1','phy_hebel_ch','free_text','An einem Hebel wirken 5 N im Abstand von 8 cm. Wie groß ist das Drehmoment? Schreibe auch die Einheit dazu.','M = 5 N · 8 cm = 40 Ncm.','{"acceptedAnswers":["40 Ncm","40 N cm","40"],"requiredKeywords":["40"],"minMatches":1}','normal',2,4,1);
 
  
--- Zusätzliche Aufgaben zu Klammern und kommunalen Aufgaben
 INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
 ('ma_q5','ma_prop_l1','ma_prop_ch','multiple_choice','Löse die Klammer auf: −(2x − 5).','Das Minus vor der Klammer ändert beide Vorzeichen: −2x + 5.','{"options":["−2x + 5","−2x − 5","2x − 5"],"correct":"−2x + 5"}','normal',1,5,1),
 ('ma_q6','ma_prop_l1','ma_prop_ch','multiple_choice','Klammere den größtmöglichen gemeinsamen Faktor aus: 12a − 8.','Der größte gemeinsame Faktor ist 4: 12a − 8 = 4(3a − 2).','{"options":["4(3a − 2)","2(6a − 8)","4(3a − 8)"],"correct":"4(3a − 2)"}','normal',1,6,1),
@@ -302,8 +282,6 @@ INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,ex
 ('gk_q5','gk_kommune_l1','gk_kommune_ch','multiple_choice','Was ist ein Beispiel für eine freiwillige Aufgabe einer Stadt?','Eine Stadt muss bestimmte Pflichtaufgaben erfüllen. Bei freiwilligen Aufgaben kann sie stärker selbst entscheiden, zum Beispiel ob sie ein Schwimmbad oder ein Kulturangebot unterstützt.','{"options":["Ein freiwilliges Kulturangebot unterstützen","Gesetze des Bundes beschließen","Die Landesregierung wählen"],"correct":"Ein freiwilliges Kulturangebot unterstützen"}','normal',1,5,1),
 ('gk_q6','gk_kommune_l1','gk_kommune_ch','free_text','Nenne zwei Einnahmequellen einer Stadt oder Gemeinde.','Mögliche Antworten sind Gewerbesteuer, Grundsteuer, Gebühren, Beiträge und Zuweisungen.','{"requiredKeywords":["steuer","gebühr","beitrag","zuweisung"],"minMatches":2}','normal',2,6,1);
 
-
--- Englisch: Green Line 3 (Bundesausgabe ab 2014), Unit 4 – Indirect Speech
 INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
 ('en_u4_q1','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Tom says: “I am tired.” Wie lautet die Aussage in Indirect Speech?','Bei einer Einleitung in der Vergangenheit wird das Present Simple hier zu Past Simple: “I am” wird zu “he was”.','{"options":["Tom said that he was tired.","Tom said that I am tired.","Tom says that he was tired."],"correct":"Tom said that he was tired."}','easy',1,1,1),
 ('en_u4_q2','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Lisa says: “I play tennis.” Welche indirekte Rede ist richtig?','Present Simple wird bei einer Vergangenheits-Einleitung normalerweise zu Past Simple: play → played.','{"options":["Lisa said that she played tennis.","Lisa said that she plays tennis.","Lisa said that she had play tennis."],"correct":"Lisa said that she played tennis."}','easy',1,2,1),
