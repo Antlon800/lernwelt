@@ -90,3 +90,31 @@
 .vocab-card.revealed{border-color:#9281ef;background:rgba(146,129,239,.1)}
 @media(max-width:850px){.exercise-list{grid-template-columns:1fr}.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.lesson-card{padding:18px;border-radius:17px}.vocab-grid{grid-template-columns:1fr 1fr}.exercise-card{padding:16px}}
+
+/* Übersicht: Fachkarten und klar strukturierter Lernbereich */
+.french-subject-link{cursor:pointer;color:inherit;font:inherit;text-align:left;width:100%}
+.french-subject-link:focus-visible{outline:2px solid #b69cff;outline-offset:3px}
+.learning-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 34px}
+.learning-step{display:grid;grid-template-columns:34px 1fr;column-gap:11px;align-items:center;padding:15px 16px;border:1px solid var(--line);border-radius:13px;background:#171c26;color:inherit;text-decoration:none;transition:.18s}
+.learning-step:hover{border-color:#8063df;background:#1e2230}
+.step-index{grid-row:span 2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#302844;color:#c7b4ff;font-size:10px;font-weight:800}
+.learning-step strong{font:700 13px Manrope,sans-serif}
+.learning-step small{color:var(--muted);font-size:10px;margin-top:3px}
+.learning-section{scroll-margin-top:20px;margin:28px 0 38px}
+.section-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.section-title-row h2{font:700 22px Manrope,sans-serif;margin:7px 0 5px}
+.section-title-row p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.section-count{flex:0 0 auto;padding:7px 10px;border:1px solid var(--line);border-radius:20px;color:#aeb7c8;font-size:10px}
+.lesson-unit{margin:14px 0;padding:20px;border-radius:15px}
+.lesson-unit .lesson-top{margin-bottom:15px}
+.lesson-unit .lesson-top h3{font:700 16px Manrope,sans-serif;margin:7px 0}
+.lesson-unit .lesson-top p{font-size:12px}
+.exercise-list{grid-template-columns:1fr;gap:10px}
+.exercise-card{padding:16px 18px;border-radius:12px}
+.exercise-card h4{font-size:14px;line-height:1.5;margin:8px 0 13px}
+.answer-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.answer-option{font-size:12px;line-height:1.4;padding:11px 12px}
+.vocab-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vocab-card{min-height:84px}
+@media(max-width:850px){.learning-overview{grid-template-columns:1fr}.answer-options{grid-template-columns:1fr 1fr}.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.section-title-row{align-items:flex-start}.section-count{font-size:9px}.answer-options{grid-template-columns:1fr}.vocab-grid{grid-template-columns:1fr 1fr}}
