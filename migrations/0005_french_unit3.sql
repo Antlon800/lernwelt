@@ -30,6 +30,10 @@ INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,ex
 ('frq_vocab_oncle','fr_u3_vocab_l1','fr_u3_vocab','multiple_choice','Was bedeutet „un oncle“?','Un oncle bedeutet ein Onkel.','{"options":["ein Onkel","eine Tante","eine Wohnung"],"correct":"ein Onkel"}','easy',1,3,1),
 ('frq_vocab_tante','fr_u3_vocab_l1','fr_u3_vocab','multiple_choice','Was bedeutet „une tante“?','Une tante bedeutet eine Tante.','{"options":["ein Wochenende","eine Tante","ein Brief"],"correct":"eine Tante"}','easy',1,4,1);
 
+INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
+('frq_write_meet','fr_u3_writing_l1','fr_u3_writing','multiple_choice','Wie heißt „Ich treffe meinen Onkel“ auf Französisch?','Rencontrer bedeutet treffen. „Mon oncle“ heißt mein Onkel.','{"options":["Je rencontre mon oncle.","Je découvre mon oncle.","Je dois mon oncle."],"correct":"Je rencontre mon oncle."}','normal',1,1,1),
+('frq_write_visit','fr_u3_writing_l1','fr_u3_writing','multiple_choice','Welche Übersetzung ist richtig: „Wir müssen unsere Tante besuchen“?','Devoir wird bei nous zu devons.','{"options":["Nous savons visiter notre tante.","Nous devons visiter notre tante.","Nous devez visiter notre tante."],"correct":"Nous devons visiter notre tante."}','normal',1,2,1);
+
 INSERT OR IGNORE INTO vocabulary_sets (id,chapter_id,title,direction,is_published)
 VALUES ('fr_u3_vocab_set','fr_u3_vocab','Unité 3 – Grundwortschatz','both',1);
 
