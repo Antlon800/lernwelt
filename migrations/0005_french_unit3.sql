@@ -1,6 +1,6 @@
 -- Lernwelt: erste Französisch-Inhalte (Unité 3 – En famille à Grenoble)
 INSERT OR IGNORE INTO subjects (id,title,description,icon,sort_order,is_published)
-VALUES ('francais','Französisch','Vokabeln, Grammatik und Schreiben – Unité 3: En famille à Grenoble.','languages',4,1);
+VALUES ('francais','Französisch','Klett Découvertes (2. Fremdsprache) – Vokabeln, Grammatik und Schreiben. Aktueller Lernstoff: Unité 3 – En famille à Grenoble.','languages',4,1);
 
 INSERT OR IGNORE INTO topics (id,subject_id,title,description,sort_order,is_published)
 VALUES ('fr_u3','francais','Unité 3 – En famille à Grenoble','Vokabeln und Grammatik der dritten Unité.',1,1);
