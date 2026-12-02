@@ -4,7 +4,7 @@ INSERT OR IGNORE INTO subjects (id,title,description,icon,sort_order,is_publishe
 ('deutsch','Deutsch','Lineare Erörterung: Argumente aufbauen und begründen.','book',2,1),
 ('geschichte','Geschichte','Die heutige Stadt: Bürgermeister, Gemeinderat, Stadtverwaltung und kommunale Aufgaben.','landmark',3,1),
 ('physik','Physik','Softfrutti – Hebelkräfte und das Hebelgesetz.','atom',5,1),
-('englisch','Englisch','Klett Green Line 4 – Vokabeln, Grammatik und aktuelle Units.','languages',6,1)
+('englisch','Englisch','Klett Green Line 3 (Bundesausgabe ab 2014) – Unit 4: Indirect Speech.','languages',6,1)
 ;
 
 INSERT OR IGNORE INTO topics (id,subject_id,title,description,sort_order,is_published) VALUES
@@ -12,7 +12,7 @@ INSERT OR IGNORE INTO topics (id,subject_id,title,description,sort_order,is_publ
 ('de_erorterung','deutsch','Lineare Erörterung','Einleitung, Argumente und Schluss.',1,1),
 ('gk_kommune','geschichte','Die heutige Stadt','Bürgermeister, Gemeinderat, Stadtverwaltung, kommunale Aufgaben und Einnahmen.',1,1),
 ('phy_hebel','physik','Hebelkräfte','Drehpunkt, Hebelarme und Kräftegleichgewicht – nach eurem Softfrutti-Material.',1,1),
-('en_greenline4','englisch','Green Line 4 – aktuelle Unit','Vokabeln, Grammatik, Lese- und Schreibübungen passend zum Lehrwerk.',1,1)
+('en_greenline3_u4','englisch','Green Line 3 – Unit 4: Indirect Speech','Vokabeln, Grammatik, Lese- und Schreibübungen passend zum Lehrwerk.',1,1)
 ;
 
 INSERT OR IGNORE INTO chapters (id,topic_id,title,description,sort_order,is_published) VALUES
@@ -20,7 +20,7 @@ INSERT OR IGNORE INTO chapters (id,topic_id,title,description,sort_order,is_publ
 ('de_ero_ch','de_erorterung','Eine lineare Erörterung schreiben','Eine Meinung mit geordneten Argumenten begründen.',1,1),
 ('gk_kommune_ch','gk_kommune','Bürgermeister und Gemeinderat','Aufbau der heutigen Stadt, Zuständigkeiten und kommunale Aufgaben.',1,1),
 ('phy_hebel_ch','phy_hebel','Das Hebelgesetz','Kräfte und Abstände am Hebel berechnen.',1,1),
-('en_greenline4_ch','en_greenline4','Vokabeln und Grammatik','Übungen zum aktuellen Kapitel aus Green Line 4.',1,1)
+('en_greenline3_u4_ch','en_greenline3_u4','Vokabeln und Grammatik','Übungen zum aktuellen Kapitel aus Green Line 3.',1,1)
 ;
 
 INSERT OR IGNORE INTO lessons (id,chapter_id,title,content_json,sort_order,is_published) VALUES
@@ -28,7 +28,7 @@ INSERT OR IGNORE INTO lessons (id,chapter_id,title,content_json,sort_order,is_pu
 ('de_ero_l1','de_ero_ch','Argumente überzeugend aufbauen','{"intro":"Eine lineare Erörterung beginnt mit einer Einleitung und der Fragestellung. Danach folgen Argumente in sinnvoller Reihenfolge. Ein starkes Argument besteht aus Behauptung, Begründung und Beispiel. Am Schluss steht ein begründetes Fazit."}',1,1),
 ('gk_kommune_l1','gk_kommune_ch','So funktioniert eine heutige Stadt','{"intro":"Die Bürgerinnen und Bürger wählen den Gemeinderat. Er entscheidet über wichtige Angelegenheiten der Stadt, etwa den Haushalt und größere Vorhaben. Der Bürgermeister leitet die Stadtverwaltung, vertritt die Stadt und führt Beschlüsse aus. Die Stadt kümmert sich unter anderem um Straßen, Schulen, Kitas, Abfall und öffentliche Einrichtungen. Zu den Einnahmen gehören Steuern, Gebühren, Beiträge und Zuweisungen."}',1,1),
 ('phy_hebel_l1','phy_hebel_ch','Das Hebelgesetz anwenden','{"intro":"Ein Hebel ist im Gleichgewicht, wenn die Drehmomente gleich groß sind: Kraft mal Kraftarm auf der einen Seite = Kraft mal Kraftarm auf der anderen Seite. Kurz: F1 · l1 = F2 · l2. Achte auf gleiche Einheiten für die Hebelarme."}',1,1),
-('en_greenline4_l1','en_greenline4_ch','Green Line 4 – Lernbereich','{"intro":"Hier kommen die Vokabeln, Grammatikregeln und Übungen zu eurer aktuellen Unit aus Green Line 4 hinein."}',1,1)
+('en_greenline3_u4_l1','en_greenline3_u4_ch','Green Line 3 – Lernbereich','{"intro":"Hier übst du Indirect Speech: Aussagen in die indirekte Rede umformen, Zeitformen verschieben und Pronomen sowie Zeitangaben anpassen."}',1,1)
 ;
 
 INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
@@ -57,3 +57,17 @@ INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,ex
 ('ma_q7','ma_prop_l1','ma_prop_ch','free_text','Vereinfache den Term: 5a + 2b − 3a.','5a − 3a = 2a. Der Term lautet 2a + 2b.','{"acceptedAnswers":["2a + 2b","2b + 2a"],"requiredKeywords":["2a","2b"],"minMatches":2}','easy',2,7,1),
 ('gk_q5','gk_kommune_l1','gk_kommune_ch','multiple_choice','Was ist ein Beispiel für eine freiwillige Aufgabe einer Stadt?','Eine Stadt muss bestimmte Pflichtaufgaben erfüllen. Bei freiwilligen Aufgaben kann sie stärker selbst entscheiden, zum Beispiel ob sie ein Schwimmbad oder ein Kulturangebot unterstützt.','{"options":["Ein freiwilliges Kulturangebot unterstützen","Gesetze des Bundes beschließen","Die Landesregierung wählen"],"correct":"Ein freiwilliges Kulturangebot unterstützen"}','normal',1,5,1),
 ('gk_q6','gk_kommune_l1','gk_kommune_ch','free_text','Nenne zwei Einnahmequellen einer Stadt oder Gemeinde.','Mögliche Antworten sind Gewerbesteuer, Grundsteuer, Gebühren, Beiträge und Zuweisungen.','{"requiredKeywords":["steuer","gebühr","beitrag","zuweisung"],"minMatches":2}','normal',2,6,1);
+
+
+-- Englisch: Green Line 3 (Bundesausgabe ab 2014), Unit 4 – Indirect Speech
+INSERT OR IGNORE INTO questions (id,lesson_id,chapter_id,question_type,prompt,explanation,answer_config_json,difficulty,points,sort_order,is_published) VALUES
+('en_u4_q1','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Tom says: “I am tired.” Wie lautet die Aussage in Indirect Speech?','Bei einer Einleitung in der Vergangenheit wird das Present Simple hier zu Past Simple: “I am” wird zu “he was”.','{"options":["Tom said that he was tired.","Tom said that I am tired.","Tom says that he was tired."],"correct":"Tom said that he was tired."}','easy',1,1,1),
+('en_u4_q2','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Lisa says: “I play tennis.” Welche indirekte Rede ist richtig?','Present Simple wird bei einer Vergangenheits-Einleitung normalerweise zu Past Simple: play → played.','{"options":["Lisa said that she played tennis.","Lisa said that she plays tennis.","Lisa said that she had play tennis."],"correct":"Lisa said that she played tennis."}','easy',1,2,1),
+('en_u4_q3','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Ben says: “I will help you.” Wie wird “will” in der indirekten Rede normalerweise verändert?','Will wird bei der Zeitverschiebung zu would. “You” muss außerdem zum Zusammenhang passen.','{"options":["Ben said that he would help me.","Ben said that he will help you.","Ben said that he can help me."],"correct":"Ben said that he would help me."}','easy',1,3,1),
+('en_u4_q4','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Anna says: “I can swim.” Welche Form passt in der indirekten Rede?','Can wird normalerweise zu could.','{"options":["Anna said that she could swim.","Anna said that she can swim.","Anna said that she would swim."],"correct":"Anna said that she could swim."}','easy',1,4,1),
+('en_u4_q5','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Paul says: “I am watching TV.” Welche indirekte Rede ist richtig?','Present Continuous wird bei einer Vergangenheits-Einleitung normalerweise zu Past Continuous: am watching → was watching.','{"options":["Paul said that he was watching TV.","Paul said that he watched TV.","Paul said that he is watching TV."],"correct":"Paul said that he was watching TV."}','normal',1,5,1),
+('en_u4_q6','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Mia says: “My brother is ill.” Welches Pronomen passt, wenn Mia über sich selbst spricht?','My brother wird in der indirekten Rede zu her brother, wenn Mia die sprechende Person ist.','{"options":["her brother","my brother","your brother"],"correct":"her brother"}','normal',1,6,1),
+('en_u4_q7','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Welche Zeitangabe wird in der indirekten Rede häufig aus “today”?','Today wird bei einer passenden Zeitverschiebung häufig zu that day.','{"options":["that day","tomorrow","yesterday"],"correct":"that day"}','normal',1,7,1),
+('en_u4_q8','en_greenline3_u4_l1','en_greenline3_u4_ch','multiple_choice','Direkte Frage: “Where do you live?” Welche indirekte Frage ist richtig?','In indirekten Fragen steht die normale Satzstellung (Subjekt vor Verb). Das Hilfsverb do fällt weg.','{"options":["He asked me where I lived.","He asked me where did I live.","He asked me where do I live."],"correct":"He asked me where I lived."}','hard',1,8,1),
+('en_u4_q9','en_greenline3_u4_l1','en_greenline3_u4_ch','free_text','Setze in die indirekte Rede: “I like music.” (Emma said …)','Musterlösung: Emma said that she liked music. Achte auf she und liked.','{"acceptedAnswers":["Emma said that she liked music","Emma said she liked music"],"requiredKeywords":["emma","said","she","liked"],"minMatches":4}','normal',2,9,1),
+('en_u4_q10','en_greenline3_u4_l1','en_greenline3_u4_ch','free_text','Setze in die indirekte Rede: “We will visit you tomorrow.” (They said …)','Musterlösung: They said that they would visit me the next day. Pronomen und Zeitangabe hängen vom Zusammenhang ab.','{"acceptedAnswers":["They said that they would visit me the next day","They said they would visit me the next day"],"requiredKeywords":["they","said","would","visit","next day"],"minMatches":5}','hard',2,10,1);
